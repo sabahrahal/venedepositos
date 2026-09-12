@@ -25,7 +25,10 @@ for (const file of pages) {
   assert.match(html, /rel="alternate" hreflang="es-VE"[^>]+href="https:\/\//);
   assert.match(html, /property="og:title" content="[^"]+"/);
   assert.match(html, /property="og:description" content="[^"]+"/);
-  assert.match(html, /property="og:image" content="https:\/\/[^\"]+\/social-card\.png"/);
+  assert.match(
+    html,
+    /property="og:image" content="https:\/\/[^\"]+\/social-card-venedepositos\.png"/,
+  );
   assert.match(html, /name="twitter:card" content="summary_large_image"/);
   assert.match(html, /name="twitter:title" content="[^"]+"/);
   assert.ok(
@@ -70,7 +73,7 @@ if (indexable) {
   assert.ok(!robots.includes('Sitemap:'));
   assert.equal(await stat(path.join(root, 'sitemap-index.xml')).catch(() => null), null);
 }
-assert.ok((await stat(path.join(root, 'social-card.png'))).size > 0);
+assert.ok((await stat(path.join(root, 'social-card-venedepositos.png'))).size > 0);
 const manifest = JSON.parse(await readFile(path.join(root, 'site.webmanifest'), 'utf8'));
 assert.equal(manifest.lang, 'es-VE');
 assert.equal(manifest.start_url, '/');

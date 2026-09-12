@@ -3,7 +3,11 @@ import sitemap from '@astrojs/sitemap';
 import { loadEnv } from 'vite';
 
 const env = loadEnv(process.env.NODE_ENV || 'production', process.cwd(), 'PUBLIC_');
-const site = process.env.PUBLIC_SITE_URL || env.PUBLIC_SITE_URL || 'https://venedepositos.com';
+const vercelSite = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+const site =
+  process.env.PUBLIC_SITE_URL ||
+  env.PUBLIC_SITE_URL ||
+  (vercelSite ? `https://${vercelSite}` : 'https://venedepositos.com');
 const indexable =
   (process.env.PUBLIC_SITE_INDEXABLE || env.PUBLIC_SITE_INDEXABLE) === 'true' &&
   (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === 'production');
