@@ -1,0 +1,36 @@
+---
+interface Props {
+  detail: string;
+}
+
+const { detail } = Astro.props;
+---
+
+<div class="illustration-caption">
+  <span class="caption-marker" aria-hidden="true"></span>
+  <p>
+    Un espacio para cada necesidad.
+    <br />
+    <span>{detail}</span>
+  </p>
+</div>
+
+<style>
+  .illustration-caption {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid var(--color-border);
+    padding-top: 16px;
+    font-size: 11px;
+  }
+  .illustration-caption p span {
+    color: var(--color-muted);
+  }
+  .caption-marker {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 auto;
+    background: var(--color-accent);
+  }
+</style>

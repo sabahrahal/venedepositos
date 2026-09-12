@@ -1,0 +1,92 @@
+---
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  Calculator,
+  CalendarDays,
+  Check,
+  ChevronDown,
+  Clock,
+  Copy,
+  Droplet,
+  ExternalLink,
+  CircleDollarSign,
+  House,
+  Info,
+  ClipboardList,
+  KeyRound,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Minus,
+  Navigation,
+  Package,
+  Phone,
+  Plus,
+  RotateCcw,
+  Search,
+  Send,
+  Share2,
+  ShieldCheck,
+  Truck,
+  Warehouse,
+  Wifi,
+  X,
+  Zap,
+} from '@lucide/astro';
+import type { AstroComponent } from '@lucide/astro';
+
+interface Props {
+  name: string;
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 20, class: className } = Astro.props;
+const icons: Record<string, AstroComponent> = {
+  arrow: ArrowRight,
+  back: ArrowLeft,
+  down: ArrowDown,
+  chevron: ChevronDown,
+  plus: Plus,
+  minus: Minus,
+  close: X,
+  box: Package,
+  shield: ShieldCheck,
+  water: Droplet,
+  power: Zap,
+  wifi: Wifi,
+  pin: MapPin,
+  clock: Clock,
+  mail: Mail,
+  phone: Phone,
+  whatsapp: MessageCircle,
+  calculator: Calculator,
+  calendar: CalendarDays,
+  payment: CircleDollarSign,
+  info: Info,
+  file: ClipboardList,
+  truck: Truck,
+  check: Check,
+  search: Search,
+  reset: RotateCcw,
+  home: House,
+  copy: Copy,
+  key: KeyRound,
+  external: ExternalLink,
+  navigation: Navigation,
+  send: Send,
+  share: Share2,
+  building: Warehouse,
+};
+const LucideIcon = icons[name] ?? Package;
+---
+
+<LucideIcon
+  size={size}
+  stroke-width={1.75}
+  aria-hidden="true"
+  focusable="false"
+  class={className}
+/>

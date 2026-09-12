@@ -1,0 +1,242 @@
+---
+import { catalog, formatArea } from '../../data/calculator';
+import ObjectSymbols from '../illustrations/ObjectSymbols.astro';
+import Icon from '../ui/Icon.astro';
+import '../../styles/calculator.css';
+const categories = [...new Set(catalog.map((i) => i.category))];
+interface Props {
+  embedded?: boolean;
+}
+const { embedded = false } = Astro.props;
+---
+
+<ObjectSymbols />
+<space-calculator data-mode={embedded ? 'embedded' : 'standalone'}>
+  <noscript>
+    <p class="panel" style="padding:24px">
+      La calculadora necesita JavaScript para actualizar tus objetos.{' '}
+      <a class="text-link" href="/contacto/">
+        Cuéntanos qué necesitas guardar
+      </a>{' '}
+      y te ayudaremos a estimarlo.
+    </p>
+  </noscript>
+  <div class="calculator-workspace">
+    <div class="inventory-panel">
+      <div class="inventory-heading">
+        <div>
+          <span class="eyebrow">LO QUE VAS A GUARDAR</span>
+          <h2>Haz tu lista.</h2>
+        </div>
+        <button class="reset-button" data-reset>
+          <Icon name="reset" size={16} /> Vaciar
+        </button>
+      </div>
+      <div class="preset-row" aria-label="Empezar con una lista de ejemplo">
+        <span>Prueba con:</span>
+        <button data-preset="mudanza">Una mudanza</button>
+        <button data-preset="negocio">Mi negocio</button>
+        <button data-preset="archivo">Archivo</button>
+      </div>
+      <p class="preset-help">Las listas de ejemplo reemplazan tu selección actual.</p>
+      <label class="search-box">
+        <Icon name="search" size={18} />
+        <span class="sr-only">Buscar un objeto</span>
+        <input
+          type="search"
+          data-search
+          placeholder="Busca un objeto, como sofá o caja…"
+          autocomplete="off"
+        />
+      </label>
+      <div class="category-filters" aria-label="Filtrar objetos">
+        {['Todos', ...categories].map((c, i) => (
+          <button data-filter={c} aria-pressed={i === 0}>
+            {c}
+          </button>
+        ))}
+      </div>
+      <div class="catalog-grid">
+        {catalog.map((item) => (
+          <article
+            class="object-card"
+            data-item={item.id}
+            data-category={item.category}
+            data-name={item.name}
+          >
+            <svg class="object-icon" viewBox="0 0 100 100" aria-hidden="true">
+              <use href={`#object-${item.id}`} />
+            </svg>
+            <div class="object-info">
+              <h3>{item.name}</h3>
+              <span>≈ {formatArea(item.area)} m² / unidad</span>
+            </div>
+            <div class="quantity-control">
+              <button data-decrement={item.id} aria-label={`Quitar ${item.name}`} disabled>
+                <Icon name="minus" size={15} />
+              </button>
+              <label>
+                <span class="sr-only">Cantidad de {item.name}</span>
+                <input
+                  data-quantity={item.id}
+                  type="number"
+                  min="0"
+                  max="99"
+                  step="1"
+                  value="0"
+                  inputmode="numeric"
+                />
+              </label>
+              <button data-increment={item.id} aria-label={`Agregar ${item.name}`}>
+                <Icon name="plus" size={15} />
+              </button>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="no-results" hidden>
+        No encontramos ese objeto. Prueba con otra palabra o consulta con nuestro equipo.
+      </p>
+      <div class="calculator-note">
+        <Icon name="box" size={23} />
+        <p>
+          <strong>¿Algo fuera de la lista?</strong> Cuéntanos qué necesitas guardar al solicitar tu
+          cotización. También revisamos objetos de medidas especiales.
+        </p>
+      </div>
+    </div>
+    <aside id="mi-deposito" class="estimate-panel" aria-label="Tu estimación de espacio">
+      <div class="scene-header">
+        <span class="eyebrow">TU DEPÓSITO EN VIVO</span>
+        <span class="live-dot">EN VIVO</span>
+      </div>
+      <div class="storage-scene">
+        <svg
+          class="room-svg"
+          viewBox="0 0 440 330"
+          role="img"
+          aria-label="Vista ilustrativa del depósito con tus objetos"
+        >
+          <path d="m30 172 190-103 190 103-190 108Z" fill="#2a251c" />
+          <path d="M30 172V72L220 8v61Z" fill="#29221a" />
+          <path d="M220 8 410 72v100L220 69Z" fill="#35291d" />
+          <path
+            d="M30 172V72L220 8l190 64v100M220 8v61"
+            fill="none"
+            stroke="#6f573c"
+            stroke-width="1"
+          />
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <g stroke="#9a7a4f" stroke-opacity=".17">
+              <path d={`M${30 + i * 32} ${172 + i * 18}l190-103`} />
+              <path d={`M${220 + i * 32} ${69 + i * 17}l-190 103`} />
+            </g>
+          ))}
+          <g class="scene-objects"></g>
+          <path
+            d="m30 195 190 109 190-109"
+            fill="none"
+            stroke="#8d775a"
+            stroke-dasharray="3 4"
+            opacity=".6"
+          />
+          <text
+            x="220"
+            y="325"
+            text-anchor="middle"
+            fill="#b4a793"
+            font-size="10"
+            font-family="monospace"
+            data-scene-dimension
+          >
+            TU ESPACIO, PASO A PASO
+          </text>
+        </svg>
+        <div class="scene-empty">
+          <Icon name="plus" size={20} />
+          <span>
+            Agrega tu primer objeto.
+            <br />
+            Aquí empieza tu espacio.
+          </span>
+        </div>
+        <span class="scene-count" data-scene-count>
+          0 objetos
+        </span>
+      </div>
+      <p class="scene-caption">
+        Visualización ilustrativa, no a escala. <span data-scene-extra></span>
+      </p>
+      <div class="estimate-total">
+        <span>Espacio estimado</span>
+        <strong>
+          <span data-total>0</span> <small>m²</small>
+        </strong>
+      </div>
+      <p class="access-note">Incluye un 25 % extra para circulación.</p>
+      <div class="recommendation">
+        <div>
+          <span class="recommendation-label">TU TAMAÑO ORIENTATIVO</span>
+          <h3 data-recommendation>Empecemos con tu lista</h3>
+        </div>
+        <Icon name="box" size={30} />
+      </div>
+      <div class="capacity-meter">
+        <span></span>
+      </div>
+      <p class="capacity-label" data-capacity>
+        La recomendación se ajusta al agregar objetos.
+      </p>
+      <a class="button quote-button" data-quote href="/contacto/" aria-disabled="true">
+        <Icon name={embedded ? 'check' : 'file'} size={18} />
+        {embedded ? 'Usar este cálculo' : 'Continuar cotización'}
+      </a>
+      <div class="estimate-tools">
+        <button data-copy>
+          <Icon name="copy" size={15} /> Copiar resumen
+        </button>
+        <button data-share>
+          <Icon name="share" size={15} /> Compartir lista
+        </button>
+      </div>
+      <p class="estimate-disclaimer">
+        Estimación orientativa. Medidas, apilado y disponibilidad se confirman contigo antes de
+        contratar.
+      </p>
+    </aside>
+  </div>
+  <a
+    href="#mi-deposito"
+    class="mobile-calculator-dock"
+    hidden
+    aria-label="Ver mi depósito y cotizar"
+  >
+    <svg viewBox="0 0 440 330" aria-hidden="true">
+      <path d="m30 172 190-103 190 103-190 108Z" fill="#423221" />
+      <g class="mobile-scene-objects"></g>
+    </svg>
+    <span>
+      <small>TU ESPACIO EN VIVO</small>
+      <strong data-mobile-total>0 m²</strong>
+    </span>
+    <span class="dock-action">
+      Ver depósito <Icon name="arrow" size={17} />
+    </span>
+  </a>
+  <p class="calculator-feedback" data-feedback role="status" aria-live="polite"></p>
+  <dialog class="reset-dialog">
+    <h2>¿Vaciar tu lista?</h2>
+    <p>Se eliminarán todos los objetos de esta estimación.</p>
+    <div class="actions">
+      <button class="button button-secondary" data-cancel-reset>
+        Conservar lista
+      </button>
+      <button class="button" data-confirm-reset>
+        Vaciar lista
+      </button>
+    </div>
+  </dialog>
+</space-calculator>
+<script>
+  import '../../scripts/calculator';
+</script>

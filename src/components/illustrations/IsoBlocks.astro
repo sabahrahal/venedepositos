@@ -1,0 +1,103 @@
+---
+interface Props {
+  variant?: 'hero' | 'orange' | 'yellow' | 'cream';
+  interactive?: boolean;
+}
+const { variant = 'hero', interactive = false } = Astro.props;
+const colors = {
+  orange: ['#ff9232', '#e65600', '#ff6f0f'],
+  yellow: ['#ffd325', '#d99100', '#fdb002'],
+  cream: ['#f5f0e8', '#928775', '#c7bcaa'],
+  dark: ['#51473b', '#29231c', '#352d24'],
+};
+interface Block {
+  x: number;
+  y: number;
+  h: number;
+  c: keyof typeof colors;
+  dx?: number;
+  dy?: number;
+}
+const blocks: Block[] =
+  variant === 'hero'
+    ? [
+        { x: 230, y: 175, h: 74, c: 'dark', dx: -45, dy: -38 },
+        { x: 310, y: 215, h: 74, c: 'yellow', dx: 44, dy: -25 },
+        { x: 150, y: 215, h: 74, c: 'yellow', dx: -44, dy: -25 },
+        { x: 230, y: 255, h: 74, c: 'orange', dx: 8, dy: -2 },
+        { x: 310, y: 295, h: 74, c: 'dark', dx: 44, dy: 25 },
+        { x: 150, y: 295, h: 74, c: 'orange', dx: -44, dy: 25 },
+        { x: 230, y: 335, h: 74, c: 'dark', dx: 0, dy: 35 },
+        { x: 230, y: 182, h: 94, c: 'orange', dx: 16, dy: -48 },
+      ]
+    : [
+        { x: 230, y: 225, h: 74, c: variant, dx: 0, dy: -34 },
+        { x: 150, y: 265, h: 74, c: 'dark', dx: -40, dy: 10 },
+        { x: 230, y: 305, h: 74, c: variant, dx: 0, dy: 36 },
+        { x: 310, y: 265, h: 110, c: variant, dx: 40, dy: 10 },
+      ];
+---
+
+<svg
+  viewBox="0 0 460 440"
+  fill="none"
+  aria-hidden="true"
+  class:list={['iso-scene', { 'iso-scene--interactive': interactive }]}
+>
+  <defs>
+    <radialGradient id={`glow-${variant}`}>
+      <stop stop-color="#ff6f0f" stop-opacity=".1" />
+      <stop offset="1" stop-color="#ff6f0f" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <ellipse cx="230" cy="270" rx="225" ry="168" fill={`url(#glow-${variant})`} />
+  <path d="m30 310 200-100 200 100-200 100Z" stroke="#726453" stroke-dasharray="4 5" opacity=".5" />
+  {[0, 1, 2, 3, 4].map((i) => (
+    <g stroke="#8d795e" stroke-opacity=".12">
+      <path d={`M${30 + i * 40} ${310 + i * 20}l200-100`} />
+      <path d={`M${230 + i * 40} ${210 + i * 20}l-200 100`} />
+    </g>
+  ))}
+  {blocks.map((b, i) => {
+    const [top, left, right] = colors[b.c];
+    return (
+      <g
+        class="iso-block"
+        style={`--delay:${i * 0.075}s;--explode-x:${b.dx ?? 0}px;--explode-y:${b.dy ?? 0}px`}
+      >
+        <polygon
+          points={`${b.x},${b.y - b.h} ${b.x + 80},${b.y - b.h + 40} ${b.x},${b.y - b.h + 80} ${b.x - 80},${b.y - b.h + 40}`}
+          fill={top}
+        />
+        <polygon
+          points={`${b.x - 80},${b.y - b.h + 40} ${b.x},${b.y - b.h + 80} ${b.x},${b.y + 80} ${b.x - 80},${b.y + 40}`}
+          fill={left}
+        />
+        <polygon
+          points={`${b.x},${b.y - b.h + 80} ${b.x + 80},${b.y - b.h + 40} ${b.x + 80},${b.y + 40} ${b.x},${b.y + 80}`}
+          fill={right}
+        />
+        <path d={`M${b.x} ${b.y - b.h + 80}v${b.h}`} stroke="#14110d" stroke-opacity=".12" />
+      </g>
+    );
+  })}
+</svg>
+<style>
+  .iso-block {
+    animation: iso-in 0.7s var(--ease-out) both;
+    animation-delay: var(--delay);
+    translate: 0 0;
+    transition: translate 0.55s var(--ease-out);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .iso-scene {
+    width: 100%;
+    height: auto;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .iso-scene--interactive:hover .iso-block {
+      translate: var(--explode-x) var(--explode-y);
+    }
+  }
+</style>

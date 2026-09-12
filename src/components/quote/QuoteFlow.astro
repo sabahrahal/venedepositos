@@ -1,0 +1,316 @@
+---
+import { business, locations, whatsapp } from '../../data/site';
+import { quoteOptions } from '../../data/quote';
+import Icon from '../ui/Icon.astro';
+import SpaceCalculator from '../calculator/SpaceCalculator.astro';
+import '../../styles/quote.css';
+---
+
+<quote-flow>
+  <div class="quote-shell">
+    <section class="quote-card panel" aria-labelledby="quote-title">
+      <div class="quote-heading">
+        <div>
+          <span class="eyebrow">COTIZACIÓN GUIADA</span>
+          <h1 id="quote-title">Cuéntanos qué espacio necesitas.</h1>
+        </div>
+        <p>
+          <strong data-step-label>Paso 1 de 5</strong>
+          <span data-progress-copy>Define tu espacio</span>
+        </p>
+      </div>
+      <div class="quote-progress" aria-hidden="true">
+        <span data-progress></span>
+      </div>
+      <noscript>
+        <div class="quote-noscript">
+          <p>El flujo guiado necesita JavaScript para conservar y revisar tus selecciones.</p>
+          <a class="button" href={whatsapp()}>
+            <Icon name="whatsapp" size={18} /> Cotizar por WhatsApp
+          </a>
+        </div>
+      </noscript>
+
+      <div class="mobile-calculation calculation-summary" data-calculation-summary hidden>
+        <div class="calculation-head">
+          <span>
+            <Icon name="calculator" size={19} /> TU CÁLCULO
+          </span>
+          <button type="button" data-edit-calculation>
+            Editar
+          </button>
+        </div>
+        <div class="calculation-total">
+          <strong data-calculation-size></strong>
+          <small data-calculation-count></small>
+        </div>
+        <details>
+          <summary>
+            Ver objetos seleccionados <Icon name="chevron" size={15} />
+          </summary>
+          <ul data-inventory-list></ul>
+        </details>
+      </div>
+
+      <form novalidate>
+        <fieldset data-step="1" tabindex="-1">
+          <legend>Empieza por tus objetos</legend>
+          <p class="step-intro">
+            La calculadora es la forma más rápida de orientarnos. Si todavía no tienes tu lista,
+            también puedes continuar y te ayudaremos a definir el metraje.
+          </p>
+          <div class="entry-options" data-entry-options>
+            <button class="entry-option entry-primary" type="button" data-open-calculator>
+              <span>
+                <Icon name="calculator" size={28} />
+              </span>
+              <strong>Calcular con mis objetos</strong>
+              <small>Agrega muebles, cajas o equipos y obtén un tamaño orientativo.</small>
+              <em>
+                Empezar cálculo <Icon name="arrow" size={17} />
+              </em>
+            </button>
+            <button class="entry-option" type="button" data-skip-calculator>
+              <span>
+                <Icon name="whatsapp" size={25} />
+              </span>
+              <strong>Continuar sin cálculo</strong>
+              <small>Cuéntanos tu necesidad y el equipo te ayudará con el tamaño.</small>
+              <em>
+                Solicitar orientación <Icon name="arrow" size={17} />
+              </em>
+            </button>
+          </div>
+          <div class="embedded-calculator" data-embedded-calculator hidden>
+            <div class="embedded-heading">
+              <button type="button" data-close-calculator>
+                <Icon name="back" size={16} /> Elegir otra opción
+              </button>
+              <span>Tu selección se conservará durante la cotización.</span>
+            </div>
+            <SpaceCalculator embedded />
+            <div
+              class="mobile-embedded-actions"
+              role="group"
+              aria-label="Acciones de la calculadora"
+            >
+              <button class="button button-secondary" type="button" data-close-calculator>
+                <Icon name="back" size={17} /> Volver
+              </button>
+              <button class="button" type="button" data-use-calculation>
+                Usar este cálculo <Icon name="check" size={17} />
+              </button>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset data-step="2" tabindex="-1" hidden>
+          <legend>¿Qué tipo de espacio buscas?</legend>
+          <p class="step-intro">
+            El uso importa tanto como el metraje. No seleccionaremos un tipo automáticamente.
+          </p>
+          <div class="choice-grid service-choices">
+            {quoteOptions.services.map((option) => (
+              <label class="choice-card">
+                <input type="radio" name="service" value={option.value} required />
+                <span class="choice-mark">
+                  <Icon name="building" size={22} />
+                </span>
+                <strong>{option.label}</strong>
+                <small>{option.detail}</small>
+                <span class="choice-check">
+                  <Icon name="check" size={16} />
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset data-step="3" tabindex="-1" hidden>
+          <legend>Sede y tiempo</legend>
+          <p class="step-intro">
+            Una preferencia nos ayuda a orientar la disponibilidad. Nada queda reservado todavía.
+          </p>
+          <div class="field-grid">
+            <label>
+              <span>Sede preferida</span>
+              <select name="location" required>
+                <option value="">Selecciona una sede</option>
+                {locations.map((location) => (
+                  <option value={location.name}>{location.name}</option>
+                ))}
+                <option value="La que tenga disponibilidad">La que tenga disponibilidad</option>
+              </select>
+            </label>
+            <label>
+              <span>¿Cuándo lo necesitas?</span>
+              <select name="start" required>
+                <option value="">Selecciona una opción</option>
+                <option>Lo antes posible</option>
+                <option>Durante este mes</option>
+                <option>El próximo mes</option>
+                <option>Aún no tengo fecha</option>
+              </select>
+            </label>
+            <label class="field-full">
+              <span>¿Durante cuánto tiempo?</span>
+              <select name="duration" required>
+                <option value="">Selecciona una opción</option>
+                <option>1 mes</option>
+                <option>2 a 3 meses</option>
+                <option>4 a 6 meses</option>
+                <option>Más de 6 meses</option>
+                <option>Aún no lo sé</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset data-step="4" tabindex="-1" hidden>
+          <legend>Preferencia de pago</legend>
+          <p class="step-intro">
+            Esta selección es informativa. El equipo confirmará las condiciones y la tarifa final.
+          </p>
+          <div class="payment-group">
+            <span>Moneda</span>
+            <div class="choice-grid compact-choices">
+              {quoteOptions.currencies.map((option) => (
+                <label class="choice-card">
+                  <input type="radio" name="currency" value={option.value} required />
+                  <span class="choice-mark">
+                    <Icon name="payment" size={21} />
+                  </span>
+                  <strong>{option.label}</strong>
+                  <span class="choice-check">
+                    <Icon name="check" size={16} />
+                  </span>
+                </label>
+              ))}
+            </div>
+          </div>
+          <div class="payment-group">
+            <span>Modalidad</span>
+            <div class="choice-grid compact-choices">
+              {quoteOptions.paymentPlans.map((option) => (
+                <label class="choice-card">
+                  <input type="radio" name="paymentPlan" value={option.value} required />
+                  <span class="choice-mark">
+                    <Icon name="calendar" size={21} />
+                  </span>
+                  <strong>{option.label}</strong>
+                  <span class="choice-check">
+                    <Icon name="check" size={16} />
+                  </span>
+                </label>
+              ))}
+            </div>
+          </div>
+          <div class="pending-note">
+            <Icon name="info" size={20} />
+            <p>
+              <strong>Beneficios por modalidad: por confirmar.</strong> No aplicaremos descuentos
+              hasta validar las reglas comerciales.
+            </p>
+          </div>
+        </fieldset>
+
+        <fieldset data-step="5" tabindex="-1" hidden>
+          <legend>Datos para responderte</legend>
+          <p class="step-intro">
+            Revisa el resumen antes de abrir WhatsApp. No guardamos estos datos en la web.
+          </p>
+          <div class="final-layout">
+            <div class="field-grid contact-fields">
+              <label>
+                <span>
+                  Nombre <em>Obligatorio</em>
+                </span>
+                <input name="name" autocomplete="name" maxlength="80" required />
+              </label>
+              <label>
+                <span>
+                  Teléfono <em>Obligatorio</em>
+                </span>
+                <input name="phone" type="tel" autocomplete="tel" maxlength="40" required />
+              </label>
+              <label class="field-full">
+                <span>
+                  Correo <em>Opcional</em>
+                </span>
+                <input name="email" type="email" autocomplete="email" maxlength="120" />
+              </label>
+              <label class="field-full">
+                <span>
+                  ¿Hay algo más que debamos saber? <em>Opcional</em>
+                </span>
+                <textarea name="notes" rows="3" maxlength="500"></textarea>
+              </label>
+            </div>
+            <aside class="quote-summary" aria-live="polite">
+              <span>RESUMEN DE TU SOLICITUD</span>
+              <dl data-summary></dl>
+            </aside>
+          </div>
+        </fieldset>
+
+        <p class="form-error" data-error role="alert"></p>
+        <div class="flow-actions" data-flow-actions hidden>
+          <button class="button button-secondary" type="button" data-back>
+            <Icon name="back" size={17} /> Volver
+          </button>
+          <button class="button" type="button" data-next>
+            Continuar <Icon name="arrow" size={17} />
+          </button>
+          <a class="button" data-send hidden target="_blank" rel="noopener noreferrer">
+            Enviar cotización por WhatsApp <Icon name="whatsapp" size={18} />
+          </a>
+        </div>
+      </form>
+    </section>
+
+    <div class="quote-rail">
+      <aside class="desktop-calculation calculation-summary" data-calculation-summary hidden>
+        <div class="calculation-head">
+          <span>
+            <Icon name="calculator" size={19} /> TU CÁLCULO
+          </span>
+          <button type="button" data-edit-calculation>
+            Editar
+          </button>
+        </div>
+        <div class="calculation-total">
+          <strong data-calculation-size></strong>
+          <small data-calculation-count></small>
+        </div>
+        <details>
+          <summary>
+            Ver objetos seleccionados <Icon name="chevron" size={15} />
+          </summary>
+          <ul data-inventory-list></ul>
+        </details>
+      </aside>
+      <aside class="direct-help">
+        <span class="eyebrow">¿PREFIERES HABLAR?</span>
+        <h2>WhatsApp siempre está disponible.</h2>
+        <p>No tienes que completar el flujo para consultar. Escríbenos directamente o llámanos.</p>
+        <a
+          class="button button-secondary"
+          data-direct-whatsapp
+          href={whatsapp('Hola, quiero consultar directamente sobre un depósito en Venedepósitos.')}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icon name="whatsapp" size={18} /> Abrir WhatsApp
+        </a>
+        <a class="phone-link" data-phone href={`tel:${business.phone}`}>
+          <Icon name="phone" size={17} />
+          <span>{business.phoneLabel}</span>
+        </a>
+        <small>La tarifa, disponibilidad y condiciones se confirman con el equipo.</small>
+      </aside>
+    </div>
+  </div>
+</quote-flow>
+<script>
+  import '../../scripts/quote';
+</script>

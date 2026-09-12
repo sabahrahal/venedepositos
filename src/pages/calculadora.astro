@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/ui/Breadcrumb.astro';
+import SpaceCalculator from '../components/calculator/SpaceCalculator.astro';
+import FaqList from '../components/sections/FaqList.astro';
+import { faqs } from '../data/site';
+---
+
+<BaseLayout
+  title="Calculadora de espacio para depósitos"
+  description="Agrega muebles, cajas y equipos y estima cuántos m² necesitas. Visualiza tus objetos y comparte tu lista para cotizar un depósito en Caracas."
+>
+  <section class="page-hero container">
+    <Breadcrumb items={[{ label: 'Calculadora' }]} />
+    <span class="eyebrow">CADA COSA TIENE SU ESPACIO</span>
+    <h1>
+      Menos dudas.
+      <br />
+      <span class="accent">Más espacio.</span>
+    </h1>
+    <p class="lead">
+      Agrega lo que vas a guardar y mira tu depósito tomar forma.
+      <br />
+      Tu próxima mudanza empieza a sentirse más ligera.
+    </p>
+  </section>
+  <section class="container calculator-main" aria-label="Calculadora de espacio">
+    <SpaceCalculator />
+  </section>
+  <section class="section container">
+    <div class="calculator-explanation">
+      <div>
+        <span class="eyebrow">ASÍ LO CALCULAMOS</span>
+        <h2>
+          Una guía para
+          <br />
+          empezar bien.
+        </h2>
+        <p class="muted">
+          Superficie de tus objetos + 25 % de circulación.
+          <br />
+          Después, el siguiente tamaño de depósito.
+        </p>
+      </div>
+      <FaqList items={[faqs[9], faqs[0], faqs[8]]} />
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .calculator-main {
+    padding-bottom: 24px;
+  }
+  .calculator-explanation {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 60px;
+  }
+  .calculator-explanation p {
+    font-size: 13px;
+    margin-top: 18px;
+  }
+  @media (max-width: 760px) {
+    .calculator-explanation {
+      grid-template-columns: 1fr;
+      gap: 25px;
+    }
+  }
+</style>

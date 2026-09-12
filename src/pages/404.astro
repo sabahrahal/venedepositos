@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import IsoBlocks from '../components/illustrations/IsoBlocks.astro';
+---
+
+<BaseLayout
+  title="Página no encontrada"
+  description="Este espacio todavía está vacío. Vuelve al inicio para encontrar tu depósito."
+  noindex
+>
+  <section class="section container split">
+    <div>
+      <span class="eyebrow">ERROR 404</span>
+      <h1>
+        Este espacio
+        <br />
+        está vacío.
+      </h1>
+      <p class="lead" style="margin-block:24px">
+        La página que buscas no existe o ha cambiado de lugar.
+      </p>
+      <div class="actions">
+        <a class="button" href="/">
+          Volver al inicio
+        </a>
+        <a class="button button-secondary" href="/calculadora/">
+          Calcular mi espacio
+        </a>
+      </div>
+    </div>
+    <IsoBlocks variant="orange" />
+  </section>
+</BaseLayout>

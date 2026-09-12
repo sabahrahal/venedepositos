@@ -1,0 +1,162 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/ui/Breadcrumb.astro';
+import ContactForm from '../components/contact/ContactForm.astro';
+import Icon from '../components/ui/Icon.astro';
+import { business, whatsapp, locations } from '../data/site';
+---
+
+<BaseLayout
+  title="Contacto y cotización de depósitos en Caracas"
+  description="Hablemos de tu próximo espacio. Escríbenos por WhatsApp o solicita información sobre nuestros minidepósitos, ofidepósitos y sedes en Caracas."
+>
+  <section class="page-hero container">
+    <Breadcrumb items={[{ label: 'Contacto' }]} />
+    <span class="eyebrow">HAY UNA PERSONA AL OTRO LADO</span>
+    <h1>
+      Tu próximo espacio
+      <br />
+      <span class="accent">empieza hablando.</span>
+    </h1>
+    <p class="lead">
+      Una mudanza, una idea, un negocio que crece.
+      <br />
+      Cuéntanos qué necesitas. Encontramos el espacio contigo.
+    </p>
+  </section>
+  <section class="container contact-layout">
+    <div class="contact-info">
+      <h2>Estamos para ayudarte.</h2>
+      <p>Elige la forma que te resulte más cómoda.</p>
+      <a
+        class="contact-method featured"
+        href={whatsapp()}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <Icon name="whatsapp" size={27} />
+        <span>
+          <small>HABLEMOS POR WHATSAPP</small>
+          <strong>{business.phoneLabel}</strong>
+        </span>
+        <Icon name="arrow" size={18} />
+      </a>
+      <a class="contact-method" href={`mailto:${business.email}`}>
+        <Icon name="mail" size={24} />
+        <span>
+          <small>CORREO ELECTRÓNICO</small>
+          <strong>{business.email}</strong>
+        </span>
+      </a>
+      <a class="contact-method" href={`tel:${business.phone}`}>
+        <Icon name="phone" size={24} />
+        <span>
+          <small>¿PREFIERES UNA LLAMADA?</small>
+          <strong>{business.phoneLabel}</strong>
+        </span>
+      </a>
+      <div class="contact-hours">
+        <Icon name="clock" size={20} />
+        <div>
+          <h3>Horario de atención</h3>
+          <p>{business.hours}</p>
+        </div>
+      </div>
+      <div class="contact-sedes">
+        <span class="eyebrow">O VEN A CONOCERNOS</span>
+        {locations.map((s) => (
+          <a href={`/ubicaciones/${s.id}/`}>
+            {s.name}
+            <Icon name="arrow" size={16} />
+          </a>
+        ))}
+      </div>
+    </div>
+    <ContactForm />
+  </section>
+</BaseLayout>
+<style>
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 70px;
+    align-items: start;
+    padding-bottom: var(--section-space);
+  }
+  .contact-info h2 {
+    font-size: 26px;
+  }
+  .contact-info > p {
+    color: var(--color-muted);
+    font-size: 13px;
+    margin: 14px 0 30px;
+  }
+  .contact-method {
+    display: flex;
+    gap: 17px;
+    align-items: center;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .contact-method > :global(svg) {
+    color: var(--color-accent);
+  }
+  .contact-method small {
+    display: block;
+    font: 500 9px var(--font-mono);
+    color: var(--color-muted);
+    margin-bottom: 6px;
+  }
+  .contact-method strong {
+    font-weight: 500;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  .contact-method > :global(svg:last-child) {
+    margin-left: auto;
+  }
+  .featured {
+    padding: 20px;
+    border: 1px solid #ff6f0f50;
+    border-radius: 10px;
+    background: #24190f;
+  }
+  .contact-hours {
+    display: flex;
+    align-items: start;
+    gap: 17px;
+    margin-top: 28px;
+  }
+  .contact-hours > :global(svg) {
+    color: var(--color-accent);
+  }
+  .contact-hours h3 {
+    font-family: var(--font-body);
+    font-size: 13px;
+  }
+  .contact-hours p {
+    font-size: 11px;
+    color: var(--color-muted);
+    margin-top: 7px;
+  }
+  .contact-sedes {
+    margin-top: 40px;
+  }
+  .contact-sedes .eyebrow {
+    font-size: 9px;
+  }
+  .contact-sedes a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 13px;
+  }
+  @media (max-width: 860px) {
+    .contact-layout {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+  }
+</style>

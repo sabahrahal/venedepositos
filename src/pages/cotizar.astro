@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/ui/Breadcrumb.astro';
+import QuoteFlow from '../components/quote/QuoteFlow.astro';
+---
+
+<BaseLayout
+  title="Cotiza tu depósito paso a paso"
+  description="Cuéntanos qué espacio, sede y modalidad necesitas. Revisa tu solicitud y envíala completa al equipo de Venedepósitos por WhatsApp."
+>
+  <section class="quote-page container">
+    <Breadcrumb items={[{ label: 'Cotizar' }]} />
+    <QuoteFlow />
+  </section>
+</BaseLayout>
+<style>
+  .quote-page {
+    padding-block: 48px var(--section-space);
+  }
+  @media (max-width: 760px) {
+    .quote-page {
+      padding-top: 28px;
+    }
+  }
+</style>

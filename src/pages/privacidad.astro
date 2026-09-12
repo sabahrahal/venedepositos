@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/ui/Breadcrumb.astro';
+import { business } from '../data/site';
+---
+
+<BaseLayout
+  title="Información de privacidad de la demostración"
+  description="Información sobre el funcionamiento de los formularios, almacenamiento local y servicios externos de esta demostración."
+  noindex
+>
+  <section class="page-hero container">
+    <Breadcrumb items={[{ label: 'Privacidad' }]} />
+    <span class="eyebrow">VERSIÓN DE DEMOSTRACIÓN</span>
+    <h1>Sobre tus datos.</h1>
+    <p class="lead">
+      Esta página describe el funcionamiento de la demostración. La política definitiva, los datos
+      del responsable y los plazos de conservación deben completarse antes del lanzamiento.
+    </p>
+  </section>
+  <article class="container privacy-copy">
+    <h2>La calculadora</h2>
+    <p>
+      La lista de objetos se guarda en el almacenamiento local de tu navegador para que puedas
+      retomarla. No contiene tu nombre, teléfono o email. «Vaciar lista» elimina su contenido. Al
+      compartir una lista, los objetos y cantidades se incluyen en el enlace.
+    </p>
+    <h2>Cuando decides escribirnos</h2>
+    <p>
+      El formulario recoge nombre, teléfono, correo, preferencias y mensaje. Si el envío por EmailJS
+      está configurado, se transmiten a ese servicio para entregar la solicitud. El formulario
+      informa si el envío se ha realizado o si no está disponible.
+    </p>
+    <h2>La cotización guiada</h2>
+    <p>
+      Los datos personales de la cotización se mantienen únicamente en la página mientras completas
+      el flujo. No se guardan en el almacenamiento local. Al pulsar «Enviar cotización por
+      WhatsApp», se abre WhatsApp con el resumen que revisaste para que decidas si deseas enviarlo.
+    </p>
+    <h2>Servicios externos</h2>
+    <p>
+      Los mapas solicitan teselas al servicio estándar de OpenStreetMap. WhatsApp, Google Maps e
+      Instagram solo se abren al pulsar sus enlaces; sus servicios tienen sus propias condiciones.
+      La calculadora no solicita tu ubicación y las fuentes se sirven desde este sitio.
+    </p>
+    <h2>Contacto</h2>
+    <p>
+      Para consultas sobre esta demostración y sus datos de contacto de referencia:{' '}
+      <a href={`mailto:${business.email}`}>{business.email}</a>.
+    </p>
+    <a class="button button-secondary" href="/contacto/">
+      Volver a Contacto
+    </a>
+  </article>
+</BaseLayout>
+<style>
+  .privacy-copy {
+    max-width: 800px;
+    padding-bottom: var(--section-space);
+  }
+  .privacy-copy h2 {
+    font-size: 24px;
+    margin-bottom: 15px;
+  }
+  .privacy-copy p {
+    color: var(--color-muted);
+    margin-bottom: 35px;
+    font-size: 14px;
+  }
+  .privacy-copy p a {
+    color: var(--color-accent);
+  }
+</style>

@@ -1,0 +1,58 @@
+---
+import { faqs } from '../../data/site';
+import Icon from '../ui/Icon.astro';
+const { items = faqs.slice(0, 4) } = Astro.props;
+---
+
+<div class="faq-list">
+  {items.map((faq: { q: string; a: string; category?: string }) => (
+    <details class="faq-item" data-category={faq.category}>
+      <summary>
+        {faq.q}
+        <span>
+          <Icon name="plus" size={18} />
+        </span>
+      </summary>
+      <p>{faq.a}</p>
+    </details>
+  ))}
+</div>
+<style>
+  .faq-list {
+    border-top: 1px solid var(--color-border);
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--color-border);
+  }
+  summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 14px;
+    padding: 22px 0;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary span {
+    flex-shrink: 0;
+    color: var(--color-muted);
+  }
+  details[open] summary {
+    color: var(--color-accent);
+  }
+  details[open] summary span {
+    transform: rotate(45deg);
+  }
+  .faq-item p {
+    padding: 0 38px 24px 0;
+    color: var(--color-muted);
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 800px;
+  }
+</style>

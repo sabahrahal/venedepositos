@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/ui/Breadcrumb.astro';
+import ServiceCards from '../../components/sections/ServiceCards.astro';
+import Included from '../../components/sections/Included.astro';
+import CallToAction from '../../components/sections/CallToAction.astro';
+import FaqList from '../../components/sections/FaqList.astro';
+import Icon from '../../components/ui/Icon.astro';
+---
+
+<BaseLayout
+  title="Depósitos en alquiler en Caracas"
+  description="Encuentra minidepósitos, ofidepósitos y depósitos por m² en Caracas. Espacios desde 10 hasta 310 m² en La Candelaria, Los Cortijos y La Lebrun."
+>
+  <section class="page-hero container">
+    <Breadcrumb items={[{ label: 'Depósitos' }]} />
+    <span class="eyebrow">ESPACIOS QUE SE ADAPTAN A TI</span>
+    <h1>
+      Lo que necesitas.
+      <br />
+      <span class="accent">Ni más, ni menos.</span>
+    </h1>
+    <p class="lead">
+      Depósitos en alquiler en Caracas. Desde unas cuantas cajas hasta el inventario de tu empresa:
+      hay un espacio para cada etapa.
+    </p>
+    <div class="actions">
+      <a class="button" href="/calculadora/">
+        Encuentra tu tamaño <Icon name="calculator" size={18} />
+      </a>
+      <a class="text-link" href="/ubicaciones/">
+        Ver nuestras sedes
+      </a>
+    </div>
+  </section>
+  <section class="container catalog-section">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">ELIGE TU ESPACIO</span>
+        <h2>¿Qué depósito buscas?</h2>
+      </div>
+      <p>
+        Los tamaños son orientativos.
+        <br />
+        Confirmamos disponibilidad contigo.
+      </p>
+    </div>
+    <ServiceCards />
+  </section>
+  <Included />
+  <section class="section container">
+    <div class="section-head">
+      <h2>Antes de hacer las cajas.</h2>
+      <a class="text-link" href="/preguntas-frecuentes/">
+        Todas las preguntas <Icon name="arrow" size={18} />
+      </a>
+    </div>
+    <FaqList />
+  </section>
+  <CallToAction />
+</BaseLayout>
+<style>
+  .catalog-section {
+    padding-bottom: var(--section-space);
+  }
+</style>
