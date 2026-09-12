@@ -1,6 +1,8 @@
 # Arquitectura
 
-Astro pre-renderiza el contenido y envía JavaScript solo donde aporta interacción. Header tiene un pequeño script de navegación; Leaflet se importa al aproximarse el mapa al viewport; EmailJS se importa tras una solicitud válida. La calculadora usa un custom element, evitando enviar React solo para manejar cantidades.
+Astro pre-renderiza el contenido y envía JavaScript solo donde aporta interacción. Los componentes y páginas importan sus hojas desde `src/styles/components` y `src/styles/pages`; no mantienen bloques `<style>` ni atributos `style`. La entrada cliente `src/scripts/site.ts` reúne módulos TypeScript separados por responsabilidad. Leaflet se importa dinámicamente al aproximarse el mapa al viewport y EmailJS solo tras una solicitud válida. La calculadora usa un custom element, evitando enviar React solo para manejar cantidades.
+
+El SEO se centraliza en `src/components/seo/SeoHead.astro` y `src/data/seo.ts`. `robots.txt` y los sitemaps responden a `PUBLIC_SITE_INDEXABLE`: previews conservan meta `noindex` y producción solo genera sitemap al habilitar expresamente la indexación. El bloque `application/ld+json` es datos estructurados no ejecutables y constituye la única excepción a la ausencia de scripts inline.
 
 El contenido comercial reside en `src/data/site.ts`. Las tres categorías comparten plantilla porque su estructura es realmente común; sus textos, usos y tamaños son datos. Las sedes también comparten plantilla. Inicio, calculadora, FAQ y contacto tienen composiciones propias.
 

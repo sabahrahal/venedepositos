@@ -1,0 +1,88 @@
+.iso-block {
+  --explode-x: 0px;
+  --explode-y: 0px;
+  animation: iso-in 0.7s var(--ease-out) both;
+  animation-delay: var(--delay);
+  translate: 0 0;
+  transition: translate 0.55s var(--ease-out);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.iso-block--0 {
+  --delay: 0s;
+}
+.iso-block--1 {
+  --delay: 0.075s;
+}
+.iso-block--2 {
+  --delay: 0.15s;
+}
+.iso-block--3 {
+  --delay: 0.225s;
+}
+.iso-block--4 {
+  --delay: 0.3s;
+}
+.iso-block--5 {
+  --delay: 0.375s;
+}
+.iso-block--6 {
+  --delay: 0.45s;
+}
+.iso-block--7 {
+  --delay: 0.525s;
+}
+.iso-scene--hero .iso-block--0 {
+  --explode-x: -45px;
+  --explode-y: -38px;
+}
+.iso-scene--hero .iso-block--1 {
+  --explode-x: 44px;
+  --explode-y: -25px;
+}
+.iso-scene--hero .iso-block--2 {
+  --explode-x: -44px;
+  --explode-y: -25px;
+}
+.iso-scene--hero .iso-block--3 {
+  --explode-x: 8px;
+  --explode-y: -2px;
+}
+.iso-scene--hero .iso-block--4 {
+  --explode-x: 44px;
+  --explode-y: 25px;
+}
+.iso-scene--hero .iso-block--5 {
+  --explode-x: -44px;
+  --explode-y: 25px;
+}
+.iso-scene--hero .iso-block--6 {
+  --explode-y: 35px;
+}
+.iso-scene--hero .iso-block--7 {
+  --explode-x: 16px;
+  --explode-y: -48px;
+}
+.iso-scene:not(.iso-scene--hero) .iso-block--0 {
+  --explode-y: -34px;
+}
+.iso-scene:not(.iso-scene--hero) .iso-block--1 {
+  --explode-x: -40px;
+  --explode-y: 10px;
+}
+.iso-scene:not(.iso-scene--hero) .iso-block--2 {
+  --explode-y: 36px;
+}
+.iso-scene:not(.iso-scene--hero) .iso-block--3 {
+  --explode-x: 40px;
+  --explode-y: 10px;
+}
+.iso-scene {
+  width: 100%;
+  height: auto;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .iso-scene--interactive:hover .iso-block {
+    translate: var(--explode-x) var(--explode-y);
+  }
+}

@@ -1,0 +1,83 @@
+.contact-layout {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 70px;
+  align-items: start;
+  padding-bottom: var(--section-space);
+}
+.contact-info h2 {
+  font-size: 26px;
+}
+.contact-info > p {
+  color: var(--color-muted);
+  font-size: 13px;
+  margin: 14px 0 30px;
+}
+.contact-method {
+  display: flex;
+  gap: 17px;
+  align-items: center;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.contact-method > svg {
+  color: var(--color-accent);
+}
+.contact-method small {
+  display: block;
+  font: 500 9px var(--font-mono);
+  color: var(--color-muted);
+  margin-bottom: 6px;
+}
+.contact-method strong {
+  font-weight: 500;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.contact-method > svg:last-child {
+  margin-left: auto;
+}
+.featured {
+  padding: 20px;
+  border: 1px solid #ff6f0f50;
+  border-radius: 10px;
+  background: #24190f;
+}
+.contact-hours {
+  display: flex;
+  align-items: start;
+  gap: 17px;
+  margin-top: 28px;
+}
+.contact-hours > svg {
+  color: var(--color-accent);
+}
+.contact-hours h3 {
+  font-family: var(--font-body);
+  font-size: 13px;
+}
+.contact-hours p {
+  font-size: 11px;
+  color: var(--color-muted);
+  margin-top: 7px;
+}
+.contact-sedes {
+  margin-top: 40px;
+}
+.contact-sedes .eyebrow {
+  font-size: 9px;
+}
+.contact-sedes a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 13px;
+}
+@media (max-width: 860px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}

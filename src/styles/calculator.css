@@ -3,6 +3,9 @@ space-calculator {
   width: 100%;
   min-width: 0;
 }
+.calculator-noscript {
+  padding: 24px;
+}
 space-calculator[data-mode='embedded'] .mobile-calculator-dock {
   display: none !important;
 }

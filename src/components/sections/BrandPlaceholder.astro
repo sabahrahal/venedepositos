@@ -1,0 +1,21 @@
+---
+import '../../styles/components/brand-placeholder.css';
+---
+
+<section class="brand-placeholder section-tonal" aria-labelledby="brand-placeholder-title">
+  <div class="container brand-placeholder-inner">
+    <div>
+      <span class="eyebrow">MARCAS QUE HACEN ESPACIO PARA CRECER</span>
+      <h2 id="brand-placeholder-title">Sus logos, muy pronto aquí.</h2>
+    </div>
+    <p>Sección reservada para aliados y clientes con autorización de uso de marca.</p>
+    <div class="brand-placeholder-grid" aria-hidden="true">
+      {Array.from({ length: 5 }).map(() => (
+        <span>
+          <i></i>
+          <b>MARCA</b>
+        </span>
+      ))}
+    </div>
+  </div>
+</section>

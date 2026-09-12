@@ -1,0 +1,18 @@
+.calculator-main {
+  padding-bottom: 24px;
+}
+.calculator-explanation {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 60px;
+}
+.calculator-explanation p {
+  font-size: 13px;
+  margin-top: 18px;
+}
+@media (max-width: 760px) {
+  .calculator-explanation {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+}

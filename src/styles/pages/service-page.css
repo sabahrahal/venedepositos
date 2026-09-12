@@ -1,0 +1,70 @@
+.service-hero-art {
+  position: relative;
+  min-width: 0;
+}
+.service-hero-art > svg {
+  display: block;
+  margin-block: -30px;
+}
+.use-cases article {
+  border-top: 1px solid var(--color-border-strong);
+  padding: 25px 0 0;
+}
+.use-cases article > span {
+  display: block;
+  float: right;
+  font: 500 11px var(--font-mono);
+  color: var(--color-muted);
+}
+.use-cases svg {
+  color: var(--color-accent);
+  margin-bottom: 25px;
+}
+.use-cases h3 {
+  font-size: 19px;
+}
+.sizes > a {
+  padding: 28px;
+}
+.sizes > a:hover {
+  border-color: var(--color-accent);
+}
+.sizes > a > span:first-child {
+  font: 500 10px var(--font-mono);
+  color: var(--color-muted);
+}
+.sizes strong {
+  display: block;
+  font: 600 34px var(--font-heading);
+  margin-top: 25px;
+}
+.sizes p {
+  font-size: 13px;
+  color: var(--color-muted);
+  margin: 10px 0 26px;
+}
+.sizes-note {
+  color: var(--color-muted);
+  font-size: 11px;
+  margin-top: 20px;
+}
+.sede-links a {
+  padding: 28px;
+}
+.sede-links a > svg {
+  color: var(--color-accent);
+  margin-bottom: 24px;
+}
+.sede-links h3 {
+  margin-bottom: 20px;
+}
+@media (max-width: 760px) {
+  .service-hero-art {
+    max-width: 380px;
+    width: 100%;
+    margin-inline: auto;
+  }
+  .use-cases {
+    gap: 30px;
+  }
+}

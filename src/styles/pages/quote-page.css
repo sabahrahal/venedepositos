@@ -1,0 +1,8 @@
+.quote-page {
+  padding-block: 48px var(--section-space);
+}
+@media (max-width: 760px) {
+  .quote-page {
+    padding-top: 28px;
+  }
+}

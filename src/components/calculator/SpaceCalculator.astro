@@ -13,7 +13,7 @@ const { embedded = false } = Astro.props;
 <ObjectSymbols />
 <space-calculator data-mode={embedded ? 'embedded' : 'standalone'}>
   <noscript>
-    <p class="panel" style="padding:24px">
+    <p class="panel calculator-noscript">
       La calculadora necesita JavaScript para actualizar tus objetos.{' '}
       <a class="text-link" href="/contacto/">
         Cuéntanos qué necesitas guardar
@@ -237,6 +237,3 @@ const { embedded = false } = Astro.props;
     </div>
   </dialog>
 </space-calculator>
-<script>
-  import '../../scripts/calculator';
-</script>

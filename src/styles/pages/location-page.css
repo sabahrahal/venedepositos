@@ -1,0 +1,41 @@
+.sede-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 35px;
+  padding-top: 40px;
+}
+.sede-facts svg {
+  color: var(--color-accent);
+  margin-bottom: 15px;
+}
+.sede-facts h2 {
+  font-size: 17px;
+}
+.sede-facts p {
+  margin-top: 10px;
+  color: var(--color-muted);
+  font-size: 12px;
+}
+.other-locations {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.other-locations a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 25px;
+}
+.other-locations svg {
+  color: var(--color-accent);
+}
+.other-locations svg:last-child {
+  margin-left: auto;
+}
+@media (max-width: 650px) {
+  .sede-facts,
+  .other-locations {
+    grid-template-columns: 1fr;
+  }
+}

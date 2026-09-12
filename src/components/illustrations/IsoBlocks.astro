@@ -1,4 +1,5 @@
 ---
+import '../../styles/components/iso-blocks.css';
 interface Props {
   variant?: 'hero' | 'orange' | 'yellow' | 'cream';
   interactive?: boolean;
@@ -42,7 +43,7 @@ const blocks: Block[] =
   viewBox="0 0 460 440"
   fill="none"
   aria-hidden="true"
-  class:list={['iso-scene', { 'iso-scene--interactive': interactive }]}
+  class:list={['iso-scene', `iso-scene--${variant}`, { 'iso-scene--interactive': interactive }]}
 >
   <defs>
     <radialGradient id={`glow-${variant}`}>
@@ -61,10 +62,7 @@ const blocks: Block[] =
   {blocks.map((b, i) => {
     const [top, left, right] = colors[b.c];
     return (
-      <g
-        class="iso-block"
-        style={`--delay:${i * 0.075}s;--explode-x:${b.dx ?? 0}px;--explode-y:${b.dy ?? 0}px`}
-      >
+      <g class={`iso-block iso-block--${i}`}>
         <polygon
           points={`${b.x},${b.y - b.h} ${b.x + 80},${b.y - b.h + 40} ${b.x},${b.y - b.h + 80} ${b.x - 80},${b.y - b.h + 40}`}
           fill={top}
@@ -82,22 +80,3 @@ const blocks: Block[] =
     );
   })}
 </svg>
-<style>
-  .iso-block {
-    animation: iso-in 0.7s var(--ease-out) both;
-    animation-delay: var(--delay);
-    translate: 0 0;
-    transition: translate 0.55s var(--ease-out);
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-  .iso-scene {
-    width: 100%;
-    height: auto;
-  }
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .iso-scene--interactive:hover .iso-block {
-      translate: var(--explode-x) var(--explode-y);
-    }
-  }
-</style>

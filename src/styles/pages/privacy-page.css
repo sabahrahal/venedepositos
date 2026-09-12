@@ -1,0 +1,16 @@
+.privacy-copy {
+  max-width: 800px;
+  padding-bottom: var(--section-space);
+}
+.privacy-copy h2 {
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+.privacy-copy p {
+  color: var(--color-muted);
+  margin-bottom: 35px;
+  font-size: 14px;
+}
+.privacy-copy p a {
+  color: var(--color-accent);
+}

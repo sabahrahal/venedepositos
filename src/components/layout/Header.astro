@@ -1,4 +1,5 @@
 ---
+import '../../styles/components/header.css';
 import Icon from '../ui/Icon.astro';
 import { services, locations, whatsapp } from '../../data/site';
 const path = Astro.url.pathname;
@@ -24,7 +25,7 @@ const navigation = [
 <header class="site-header">
   <div class="header-bar container">
     <a class="brand" href="/" aria-label="Venedepósitos — Inicio">
-      <img src="/logo.svg" width="43" height="38" alt="" />
+      <img src="/logo.svg" width="48" height="42" alt="" />
       <span>
         venedepósitos<span class="brand-tag">ESPACIO PARA LO QUE VIENE</span>
       </span>
@@ -76,7 +77,12 @@ const navigation = [
   </div>
   <dialog id="mobile-menu" aria-label="Menú de navegación">
     <div class="mobile-top">
-      <span class="eyebrow">MENÚ / NAVEGACIÓN</span>
+      <a class="brand mobile-brand" href="/" aria-label="Venedepósitos — Inicio">
+        <img src="/logo.svg" width="48" height="42" alt="" />
+        <span>
+          venedepósitos<span class="brand-tag">ESPACIO PARA LO QUE VIENE</span>
+        </span>
+      </a>
       <button class="close-menu" aria-label="Cerrar menú">
         <span></span>
         <span></span>
@@ -104,354 +110,13 @@ const navigation = [
     <a class="button" href="/cotizar/">
       <Icon name="file" /> Cotizar paso a paso
     </a>
-    <a class="mobile-whatsapp" href={whatsapp()} target="_blank" rel="noopener noreferrer">
+    <a
+      class="button button-secondary mobile-whatsapp"
+      href={whatsapp()}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
       <Icon name="whatsapp" size={17} /> Consultar por WhatsApp
     </a>
   </dialog>
 </header>
-<script>
-  const dialog = document.querySelector<HTMLDialogElement>('#mobile-menu')!;
-  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle')!;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let closeTimer = 0;
-  const finishClose = () => {
-    if (dialog.open) dialog.close();
-  };
-  const close = () => {
-    if (!dialog.open || dialog.classList.contains('is-closing')) return;
-    dialog.classList.remove('is-open');
-    dialog.classList.add('is-closing');
-    if (reducedMotion.matches) finishClose();
-    else closeTimer = window.setTimeout(finishClose, 240);
-  };
-  toggle.addEventListener('click', () => {
-    window.clearTimeout(closeTimer);
-    dialog.showModal();
-    toggle.setAttribute('aria-expanded', 'true');
-    document.body.classList.add('menu-open');
-    requestAnimationFrame(() => dialog.classList.add('is-open'));
-  });
-  dialog.querySelector('.close-menu')!.addEventListener('click', close);
-  dialog.addEventListener('cancel', (event) => {
-    event.preventDefault();
-    close();
-  });
-  dialog.addEventListener('close', () => {
-    window.clearTimeout(closeTimer);
-    dialog.classList.remove('is-open', 'is-closing');
-    document.body.classList.remove('menu-open');
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.focus();
-  });
-  window.matchMedia('(min-width: 1101px)').addEventListener('change', (event) => {
-    if (event.matches && dialog.open) close();
-  });
-  document.querySelectorAll<HTMLElement>('.has-submenu').forEach((item) => {
-    const button = item.querySelector('button')!;
-    let openedByHover = false;
-    const setOpen = (open: boolean) => {
-      item.classList.toggle('is-open', open);
-      button.setAttribute('aria-expanded', String(open));
-    };
-    button.addEventListener('click', () => {
-      setOpen(openedByHover || !item.classList.contains('is-open'));
-      openedByHover = false;
-    });
-    item.addEventListener('pointerenter', (e) => {
-      if (e.pointerType === 'mouse') {
-        openedByHover = !item.classList.contains('is-open');
-        setOpen(true);
-      }
-    });
-    item.addEventListener('pointerleave', () => {
-      if (!item.contains(document.activeElement)) setOpen(false);
-    });
-    item.addEventListener('focusout', (e) => {
-      if (!item.contains(e.relatedTarget as Node)) setOpen(false);
-    });
-    item.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        setOpen(false);
-        button.focus();
-      }
-    });
-    document.addEventListener('click', (e) => {
-      if (!item.contains(e.target as Node)) setOpen(false);
-    });
-  });
-</script>
-<style>
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    padding-top: 14px;
-  }
-  .header-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    min-height: 72px;
-    padding: 10px 16px 10px 20px;
-    background: rgb(20 17 13 / 93%);
-    backdrop-filter: blur(18px);
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    flex-shrink: 0;
-    font-family: var(--font-heading);
-    font-size: 17px;
-    font-weight: 700;
-    letter-spacing: -0.7px;
-  }
-  .brand img {
-    width: 38px;
-    height: 36px;
-    object-fit: contain;
-  }
-  .brand-tag {
-    display: block;
-    font: 500 6.5px var(--font-mono);
-    letter-spacing: 1.05px;
-    color: var(--color-muted);
-    margin-top: 2px;
-  }
-  .desktop-nav {
-    display: flex;
-    align-items: center;
-    gap: 23px;
-  }
-  .nav-item {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 2px;
-  }
-  .nav-link {
-    font-size: 12px;
-    font-weight: 500;
-    padding-block: 12px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='10'%3E%3Cpath d='M1 6 Q25 1 50 5T99 4' stroke='%23FF6F0F' stroke-width='2' fill='none'/%3E%3C/svg%3E")
-      no-repeat 0 90%/0 6px;
-    transition: background-size 0.25s;
-  }
-  .nav-link:hover,
-  .nav-link.active {
-    color: var(--color-accent);
-    background-size: 100% 6px;
-  }
-  .submenu-toggle {
-    border: 0;
-    background: none;
-    padding: 12px 1px;
-  }
-  .submenu {
-    position: absolute;
-    top: 100%;
-    left: -18px;
-    min-width: 240px;
-    padding: 8px;
-    border: 1px solid var(--color-border);
-    background: var(--color-panel);
-    border-radius: 12px;
-    box-shadow: var(--shadow-panel);
-    visibility: hidden;
-    opacity: 0;
-    transform: translateY(-5px);
-    transition: 0.2s;
-  }
-  .is-open .submenu {
-    visibility: visible;
-    opacity: 1;
-    transform: none;
-  }
-  .submenu a {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 12px;
-    border-radius: 6px;
-    font-size: 13px;
-  }
-  .submenu a:hover,
-  .submenu a[aria-current] {
-    background: var(--color-hover);
-    color: var(--color-accent);
-  }
-  .menu-toggle {
-    display: none;
-    position: relative;
-    width: 53px;
-    height: 52px;
-    background: none;
-    border: 0;
-    padding: 15px;
-  }
-  .menu-toggle span,
-  .close-menu span {
-    position: absolute;
-    left: 15px;
-    display: block;
-    width: 23px;
-    height: 2px;
-    background: var(--color-text);
-    transition:
-      top 0.24s var(--ease-out),
-      transform 0.24s var(--ease-out);
-  }
-  .menu-toggle span:first-child,
-  .close-menu span:first-child {
-    top: 19px;
-  }
-  .menu-toggle span:last-child,
-  .close-menu span:last-child {
-    top: 31px;
-  }
-  dialog {
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr) auto auto;
-    width: 100%;
-    max-width: none;
-    height: 100dvh;
-    max-height: none;
-    border: 0;
-    margin: 0;
-    padding: 24px;
-    background: var(--color-bg);
-    color: var(--color-text);
-    opacity: 0;
-    transition: opacity 0.24s ease;
-  }
-  dialog:not([open]) {
-    display: none;
-  }
-  dialog.is-open {
-    opacity: 1;
-  }
-  dialog.is-closing {
-    pointer-events: none;
-  }
-  dialog::backdrop {
-    background: var(--color-bg);
-  }
-  .mobile-top {
-    display: flex;
-    align-items: center;
-    min-height: 48px;
-    margin-bottom: 12px;
-  }
-  .mobile-top .eyebrow {
-    margin: 0;
-  }
-  .close-menu {
-    position: fixed;
-    top: 10px;
-    right: var(--gutter);
-    width: 53px;
-    height: 52px;
-    border: 0;
-    background: none;
-    padding: 15px;
-  }
-  dialog.is-open .close-menu span:first-child {
-    top: 25px;
-    transform: rotate(45deg);
-  }
-  dialog.is-open .close-menu span:last-child {
-    top: 25px;
-    transform: rotate(-45deg);
-  }
-  dialog nav {
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    padding-right: 4px;
-    opacity: 0;
-    transform: translateY(-8px);
-    transition:
-      opacity 0.24s ease,
-      transform 0.24s var(--ease-out);
-  }
-  dialog.is-open nav {
-    opacity: 1;
-    transform: none;
-  }
-  .mobile-nav-item {
-    border-bottom: 1px solid var(--color-border);
-  }
-  .mobile-link {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font: 600 18px var(--font-heading);
-    padding-block: 13px;
-  }
-  .mobile-link.active {
-    color: var(--color-accent);
-  }
-  .mobile-submenu {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 7px;
-    padding: 0 0 14px;
-    color: var(--color-muted);
-    font-size: 12px;
-  }
-  .mobile-submenu a {
-    padding: 10px 12px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm);
-    background: var(--color-panel);
-  }
-  .mobile-submenu a:hover,
-  .mobile-submenu a[aria-current='page'] {
-    border-color: rgb(255 111 15 / 45%);
-    color: var(--color-accent);
-  }
-  dialog .button {
-    margin-top: 16px;
-    width: 100%;
-  }
-  .mobile-whatsapp {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 9px;
-    margin-top: 12px;
-    min-height: 42px;
-    color: var(--color-muted);
-    font-size: 13px;
-    font-weight: 600;
-  }
-  @media (max-width: 1100px) {
-    .desktop-nav,
-    .header-cta {
-      display: none;
-    }
-    .menu-toggle {
-      display: block;
-    }
-    .site-header {
-      padding-top: 0;
-    }
-    .header-bar {
-      width: 100%;
-      border-radius: 0;
-      border-width: 0 0 1px;
-      padding-inline: var(--gutter);
-      min-height: 72px;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    dialog,
-    .menu-toggle span,
-    .close-menu span {
-      transition-duration: 0.01ms;
-    }
-  }
-</style>

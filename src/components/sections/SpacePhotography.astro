@@ -1,0 +1,84 @@
+---
+import '../../styles/components/space-photography.css';
+import { Image } from 'astro:assets';
+import movingBoxes from '../../assets/spaces/moving-boxes.jpg';
+import emptySpace from '../../assets/spaces/empty-space.jpg';
+import warehouseShelves from '../../assets/spaces/warehouse-shelves.jpg';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  featured?: 'minidepositos' | 'ofidepositos' | 'por-m2';
+  compact?: boolean;
+}
+
+const { featured, compact = false } = Astro.props;
+const photos = [
+  {
+    slug: 'minidepositos',
+    src: movingBoxes,
+    label: 'Minidepósitos',
+    title: 'Haz espacio durante una mudanza.',
+    alt: 'Cajas de mudanza organizadas en una habitación',
+  },
+  {
+    slug: 'ofidepositos',
+    src: emptySpace,
+    label: 'Ofidepósitos',
+    title: 'Un lugar flexible para operar.',
+    alt: 'Interior amplio y despejado de un espacio industrial',
+  },
+  {
+    slug: 'por-m2',
+    src: warehouseShelves,
+    label: 'Depósitos por m²',
+    title: 'Capacidad para inventario y mercancía.',
+    alt: 'Depósito industrial con estanterías y mercancía organizada',
+  },
+] as const;
+const visiblePhotos = featured ? photos.filter((photo) => photo.slug === featured) : photos;
+const Card = featured ? 'figure' : 'a';
+---
+
+<section
+  id="espacios-en-contexto"
+  class:list={[
+    'space-photography',
+    { 'space-photography--single': featured, 'space-photography--compact': compact },
+  ]}
+>
+  {!featured && (
+    <div class="photography-head">
+      <span class="eyebrow">ESPACIOS EN CONTEXTO</span>
+      <h2>Más que metros cuadrados.</h2>
+      <p>Visualiza el tipo de espacio que puede acompañar tu mudanza, oficina u operación.</p>
+    </div>
+  )}
+  <div class="photography-grid">
+    {visiblePhotos.map((photo) => (
+      <Card class="photography-card" href={featured ? undefined : `/depositos/${photo.slug}/`}>
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          widths={[480, 800, 1200]}
+          sizes={featured ? '(max-width: 760px) 100vw, 1240px' : '(max-width: 600px) 100vw, 33vw'}
+          format="webp"
+          loading="lazy"
+          decoding="async"
+        />
+        <span class="photography-shade" aria-hidden="true"></span>
+        <span class="photography-copy">
+          <span>{photo.label}</span>
+          <strong>{photo.title}</strong>
+          {!featured && (
+            <span class="photography-link">
+              Conocer el espacio <Icon name="arrow" size={17} />
+            </span>
+          )}
+        </span>
+      </Card>
+    ))}
+  </div>
+  <p class="photography-note">
+    Fotografías referenciales. Las características de cada espacio se confirman al cotizar.
+  </p>
+</section>

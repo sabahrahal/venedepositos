@@ -1,4 +1,5 @@
 ---
+import '../styles/pages/privacy-page.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumb from '../components/ui/Breadcrumb.astro';
 import { business } from '../data/site';
@@ -53,21 +54,3 @@ import { business } from '../data/site';
     </a>
   </article>
 </BaseLayout>
-<style>
-  .privacy-copy {
-    max-width: 800px;
-    padding-bottom: var(--section-space);
-  }
-  .privacy-copy h2 {
-    font-size: 24px;
-    margin-bottom: 15px;
-  }
-  .privacy-copy p {
-    color: var(--color-muted);
-    margin-bottom: 35px;
-    font-size: 14px;
-  }
-  .privacy-copy p a {
-    color: var(--color-accent);
-  }
-</style>

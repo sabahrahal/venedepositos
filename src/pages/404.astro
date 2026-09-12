@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import IsoBlocks from '../components/illustrations/IsoBlocks.astro';
+import '../styles/pages/not-found-page.css';
 ---
 
 <BaseLayout
@@ -16,9 +17,7 @@ import IsoBlocks from '../components/illustrations/IsoBlocks.astro';
         <br />
         está vacío.
       </h1>
-      <p class="lead" style="margin-block:24px">
-        La página que buscas no existe o ha cambiado de lugar.
-      </p>
+      <p class="lead not-found-copy">La página que buscas no existe o ha cambiado de lugar.</p>
       <div class="actions">
         <a class="button" href="/">
           Volver al inicio

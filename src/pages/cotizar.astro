@@ -1,4 +1,5 @@
 ---
+import '../styles/pages/quote-page.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumb from '../components/ui/Breadcrumb.astro';
 import QuoteFlow from '../components/quote/QuoteFlow.astro';
@@ -13,13 +14,3 @@ import QuoteFlow from '../components/quote/QuoteFlow.astro';
     <QuoteFlow />
   </section>
 </BaseLayout>
-<style>
-  .quote-page {
-    padding-block: 48px var(--section-space);
-  }
-  @media (max-width: 760px) {
-    .quote-page {
-      padding-top: 28px;
-    }
-  }
-</style>
