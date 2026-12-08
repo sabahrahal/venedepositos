@@ -2,14 +2,15 @@
 import '../../styles/components/footer.css';
 import { business, services, locations, whatsapp } from '../../data/site';
 import Icon from '../ui/Icon.astro';
+import { link } from '../../utils/paths';
 ---
 
 <footer class="site-footer">
   <div class="container">
     <div class="footer-main">
       <div class="footer-brand">
-        <a href="/">
-          <img src="/logo.svg" width="48" height="44" alt="Venedepósitos" />
+        <a href={link('/')}>
+          <img src={link('/logo.svg')} width="48" height="44" alt="Venedepósitos" />
         </a>
         <p>
           Espacio para lo que guardas.
@@ -23,24 +24,24 @@ import Icon from '../ui/Icon.astro';
       <div>
         <h2>Encuentra tu espacio</h2>
         {services.map((s) => (
-          <a href={`/depositos/${s.slug}/`}>{s.title}</a>
+          <a href={link(`/depositos/${s.slug}/`)}>{s.title}</a>
         ))}
-        <a href="/calculadora/">Calculadora de espacio</a>
-        <a href="/cotizar/">Cotizar paso a paso</a>
+        <a href={link('/calculadora/')}>Calculadora de espacio</a>
+        <a href={link('/cotizar/')}>Cotizar paso a paso</a>
       </div>
       <div>
         <h2>Nuestras sedes</h2>
         {locations.map((s) => (
-          <a href={`/ubicaciones/${s.id}/`}>{s.name}</a>
+          <a href={link(`/ubicaciones/${s.id}/`)}>{s.name}</a>
         ))}
-        <a href="/preguntas-frecuentes/">Preguntas frecuentes</a>
+        <a href={link('/preguntas-frecuentes/')}>Preguntas frecuentes</a>
       </div>
       <div>
         <h2>Hablemos</h2>
         <a href={`tel:${business.phone}`}>{business.phoneLabel}</a>
         <a href={`mailto:${business.email}`}>{business.email}</a>
         <span class="muted hours">Lun – vie · 7:00 a. m. – 5:00 p. m.</span>
-        <a class="text-link" href="/contacto/">
+        <a class="text-link" href={link('/contacto/')}>
           Escríbenos <Icon name="arrow" size={15} />
         </a>
       </div>
@@ -50,7 +51,7 @@ import Icon from '../ui/Icon.astro';
       <span>
         Caracas, Venezuela <span class="footer-dot">●</span>
       </span>
-      <a href="/privacidad/">Privacidad</a>
+      <a href={link('/privacidad/')}>Privacidad</a>
     </div>
   </div>
 </footer>

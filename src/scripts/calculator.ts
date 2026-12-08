@@ -1,3 +1,4 @@
+import { link } from '../utils/paths';
 import {
   catalog,
   estimate,
@@ -157,9 +158,9 @@ class SpaceCalculator extends HTMLElement {
         : 'La recomendación se ajusta al agregar objetos.';
     const quote = this.query<HTMLAnchorElement>('[data-quote]');
     quote.setAttribute('aria-disabled', String(!result.count));
-    const quoteUrl = new URL('/cotizar/', location.origin);
+    const quoteUrl = new URL(link('/cotizar/'), location.origin);
     quoteUrl.searchParams.set('items', JSON.stringify(this.inventory));
-    quote.href = result.count ? `${quoteUrl.pathname}${quoteUrl.search}` : '/cotizar/';
+    quote.href = result.count ? `${quoteUrl.pathname}${quoteUrl.search}` : link('/cotizar/');
     if (result.count) {
       quote.removeAttribute('target');
       quote.removeAttribute('rel');
@@ -257,7 +258,7 @@ class SpaceCalculator extends HTMLElement {
   }
   private async copy(share: boolean) {
     if (!estimate(this.inventory).count) return;
-    const url = new URL('/calculadora/', location.origin);
+    const url = new URL(link('/calculadora/'), location.origin);
     url.searchParams.set('items', JSON.stringify(this.inventory));
     try {
       await navigator.clipboard.writeText(share ? url.href : inventorySummary(this.inventory));

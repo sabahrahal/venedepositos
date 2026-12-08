@@ -3,6 +3,7 @@ import '../styles/pages/privacy-page.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumb from '../components/ui/Breadcrumb.astro';
 import { business } from '../data/site';
+import { link } from '../utils/paths';
 ---
 
 <BaseLayout
@@ -49,7 +50,7 @@ import { business } from '../data/site';
       Para consultas sobre esta demostración y sus datos de contacto de referencia:{' '}
       <a href={`mailto:${business.email}`}>{business.email}</a>.
     </p>
-    <a class="button button-secondary" href="/contacto/">
+    <a class="button button-secondary" href={link('/contacto/')}>
       Volver a Contacto
     </a>
   </article>

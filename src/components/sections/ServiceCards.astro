@@ -3,12 +3,13 @@ import '../../styles/components/service-cards.css';
 import { services } from '../../data/site';
 import IsoBlocks from '../illustrations/IsoBlocks.astro';
 import Icon from '../ui/Icon.astro';
+import { link } from '../../utils/paths';
 const { compact = false } = Astro.props;
 ---
 
 <div class:list={['service-grid', { compact }]}>
   {services.map((service) => (
-    <a class:list={['service-card', service.color]} href={`/depositos/${service.slug}/`}>
+    <a class:list={['service-card', service.color]} href={link(`/depositos/${service.slug}/`)}>
       <div class="card-art">
         <IsoBlocks variant={service.color} />
       </div>

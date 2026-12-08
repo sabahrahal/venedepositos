@@ -1,3 +1,4 @@
+import { link } from '../utils/paths';
 import { catalog, estimate, formatArea, presets, type ItemId } from '../data/calculator';
 
 const presetNames: Record<string, string> = {
@@ -61,7 +62,7 @@ class CalculatorDemo extends HTMLElement {
       `${formatArea(result.total)} M² ESTIMADOS`;
     this.querySelector('[data-demo-name]')!.textContent = presetNames[id];
     this.querySelector<HTMLAnchorElement>('[data-demo-continue]')!.href =
-      `/calculadora/?preset=${encodeURIComponent(id)}`;
+      link(`/calculadora/?preset=${encodeURIComponent(id)}`);
     this.querySelector('[data-demo-status]')!.textContent =
       `${presetNames[id]}: ${result.count} objetos y ${formatArea(result.total)} metros cuadrados estimados.`;
   }

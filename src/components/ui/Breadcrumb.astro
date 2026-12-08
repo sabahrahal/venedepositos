@@ -1,4 +1,5 @@
 ---
+import { link } from '../../utils/paths';
 interface Props {
   items: { label: string; href?: string }[];
 }
@@ -8,7 +9,7 @@ const { items } = Astro.props;
 <nav aria-label="Ruta de navegación">
   <ol class="breadcrumb">
     <li>
-      <a href="/">Inicio</a>
+      <a href={link('/')}>Inicio</a>
     </li>
     {items.map((item) => (
       <li>

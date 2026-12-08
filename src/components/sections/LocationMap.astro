@@ -3,6 +3,7 @@ import '../../styles/components/location-map.css';
 import 'leaflet/dist/leaflet.css';
 import { locations, business } from '../../data/site';
 import Icon from '../ui/Icon.astro';
+import { link } from '../../utils/paths';
 interface Props {
   selected?: string;
   single?: boolean;
@@ -29,7 +30,7 @@ const shown = single ? locations.filter((s) => s.id === selected) : locations;
           </button>
           <p>{s.description}</p>
           <div class="location-links">
-            <a class="location-link-primary" href={`/ubicaciones/${s.id}/`}>
+            <a class="location-link-primary" href={link(`/ubicaciones/${s.id}/`)}>
               Ver sede <Icon name="building" size={14} />
             </a>
             <a href={s.directions} target="_blank" rel="noopener noreferrer">

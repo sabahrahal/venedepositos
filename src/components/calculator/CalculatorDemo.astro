@@ -2,6 +2,7 @@
 import '../../styles/components/calculator-demo.css';
 import Icon from '../ui/Icon.astro';
 import ObjectSymbols from '../illustrations/ObjectSymbols.astro';
+import { link } from '../../utils/paths';
 
 const examples = [
   { id: 'mudanza', label: 'Una mudanza', icon: 'home' },
@@ -33,7 +34,7 @@ const examples = [
           </button>
         ))}
       </div>
-      <a class="text-link" href="/calculadora/">
+      <a class="text-link" href={link('/calculadora/')}>
         Empezar desde cero <Icon name="arrow" size={16} />
       </a>
     </div>
@@ -90,7 +91,7 @@ const examples = [
           <strong data-demo-name>Prueba una configuración</strong>
           <span>Visualización ilustrativa, no a escala.</span>
         </p>
-        <a class="button button-small" href="/calculadora/" data-demo-continue>
+        <a class="button button-small" href={link('/calculadora/')} data-demo-continue>
           Abrir calculadora <Icon name="calculator" size={16} />
         </a>
       </div>

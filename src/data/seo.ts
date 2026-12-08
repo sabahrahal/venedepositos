@@ -4,6 +4,7 @@ export type SeoPageType = 'WebPage' | 'CollectionPage' | 'ContactPage' | 'FAQPag
 
 interface StructuredDataOptions {
   canonical: URL;
+  /** Raíz pública de la web, con slash final (incluye el subdirectorio si lo hay). */
   site: URL;
   title: string;
   description: string;
@@ -42,8 +43,8 @@ export function buildStructuredData({
   pageType,
   pathname,
 }: StructuredDataOptions) {
-  const organizationId = new URL('/#organization', site).href;
-  const websiteId = new URL('/#website', site).href;
+  const organizationId = new URL('#organization', site).href;
+  const websiteId = new URL('#website', site).href;
   const webpageId = `${canonical.href}#webpage`;
   const segments = pathname.split('/').filter(Boolean);
   const graph: Record<string, unknown>[] = [
@@ -54,7 +55,7 @@ export function buildStructuredData({
       url: site.href,
       logo: {
         '@type': 'ImageObject',
-        url: new URL('/logo.svg', site).href,
+        url: new URL('logo.svg', site).href,
       },
       email: business.email,
       telephone: business.phone,
@@ -90,7 +91,7 @@ export function buildStructuredData({
           '@type': 'ListItem',
           position: index + 2,
           name: routeNames[segment] || title,
-          item: new URL(`/${segments.slice(0, index + 1).join('/')}/`, site).href,
+          item: new URL(`${segments.slice(0, index + 1).join('/')}/`, site).href,
         })),
       ],
     });

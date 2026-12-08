@@ -1,6 +1,7 @@
 ---
 import '../../styles/components/call-to-action.css';
 import Icon from '../ui/Icon.astro';
+import { link } from '../../utils/paths';
 ---
 
 <section class="section">
@@ -16,10 +17,10 @@ import Icon from '../ui/Icon.astro';
         <p>Descubre cuánto necesitas y déjanos ayudarte con el resto.</p>
       </div>
       <div class="cta-actions">
-        <a class="button" href="/cotizar/">
+        <a class="button" href={link('/cotizar/')}>
           <Icon name="file" size={18} /> Cotizar paso a paso
         </a>
-        <a class="text-link" href="/contacto/">
+        <a class="text-link" href={link('/contacto/')}>
           Prefiero hablar con alguien <Icon name="arrow" size={16} />
         </a>
       </div>

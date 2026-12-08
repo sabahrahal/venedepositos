@@ -1,5 +1,6 @@
 ---
 import { buildStructuredData, normalizePathname, pageTypeForPath } from '../../data/seo';
+import { link, stripBase } from '../../utils/paths';
 
 interface Props {
   title: string;
@@ -9,14 +10,16 @@ interface Props {
 }
 
 const { title, description, noindex = false, schema } = Astro.props;
-const site = Astro.site ?? new URL(import.meta.env.PUBLIC_SITE_URL || 'https://venedepositos.com');
-const pathname = normalizePathname(Astro.url.pathname);
-const canonical = new URL(pathname, site);
+const origin =
+  Astro.site ?? new URL(import.meta.env.PUBLIC_SITE_URL || 'https://venedepositos.com');
+const site = new URL(link('/'), origin);
+const pathname = normalizePathname(stripBase(Astro.url.pathname));
+const canonical = new URL(link(pathname), origin);
 const isProductionDeployment = !process.env.VERCEL_ENV || process.env.VERCEL_ENV === 'production';
 const indexable =
   import.meta.env.PUBLIC_SITE_INDEXABLE === 'true' && isProductionDeployment && !noindex;
 const fullTitle = `${title} | Venedepósitos`;
-const socialImage = new URL('/social-card-venedepositos.png', site);
+const socialImage = new URL('social-card-venedepositos.png', site);
 const structuredData =
   schema ||
   buildStructuredData({
@@ -43,8 +46,8 @@ const structuredData =
 <link rel="canonical" href={canonical} />
 <link rel="alternate" hreflang="es-VE" href={canonical} />
 <link rel="alternate" hreflang="x-default" href={canonical} />
-<link rel="icon" type="image/svg+xml" href="/logo.svg" />
-<link rel="manifest" href="/site.webmanifest" />
+<link rel="icon" type="image/svg+xml" href={link('/logo.svg')} />
+<link rel="manifest" href={link('/site.webmanifest')} />
 
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="es_VE" />

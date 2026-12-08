@@ -1,17 +1,17 @@
 # Venedepósitos · Astro
 
-Sitio web estático de Venedepósitos construido con Astro y TypeScript, preparado para desplegarse en Vercel.
+Sitio web estático de Venedepósitos construido con Astro y TypeScript, preparado para desplegarse en GitHub Pages.
 
 ## Arrancar
 
 Node >=22.12; recomendado Node 24 LTS para desarrollo y Vercel.
 
 ```sh
-npm ci
-npm run dev
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-Abrir http://127.0.0.1:4321. Para construir: `npm run build`. Para servir producción local: `npm run preview`.
+Abrir http://127.0.0.1:4321. Para construir: `pnpm build`. Para servir producción local: `pnpm preview`.
 
 ## Incluye
 
@@ -57,16 +57,24 @@ El template recibe `from_name`, `reply_to`, `phone`, `service`, `location`, `mes
 
 `PUBLIC_SITE_URL` configura el dominio canónico. `PUBLIC_SITE_INDEXABLE` queda en `false` mientras el contenido sea mock. Habilitarlo solo después de revisar `docs/launch-checklist.md`. Las variables `PUBLIC_*` se fijan al construir: cambiar configuración requiere rebuild.
 
-## Vercel
+## GitHub Pages
 
-Importar este repositorio en Vercel, preset Astro, Node 24, build `npm run build`, output `dist`. `vercel.json` incluye la configuración y cabeceras básicas. Astro estático no necesita `@astrojs/vercel`; añadirlo solo si se requiere renderizado de servidor. No se ha creado ni publicado ningún proyecto remoto.
+Cada push a `main` ejecuta `.github/workflows/deploy-pages.yml`: pruebas, build, verificación y publicación en https://sabahrahal.github.io/venedepositos/. El workflow toma la URL y el subdirectorio de la configuración de Pages, así que al añadir un dominio propio no hay que cambiar código.
+
+Las variables `PUBLIC_EMAILJS_*` y `PUBLIC_SITE_INDEXABLE` se definen en GitHub: Settings → Secrets and variables → Actions → Variables. Pages no permite cabeceras HTTP propias, por lo que las de `vercel.json` no se aplican ahí.
+
+Los enlaces internos deben usar `link()` de `src/utils/paths.ts`. Para probar el subdirectorio en local, construir con `SITE_BASE=/venedepositos`.
+
+## Vercel (alternativa)
+
+Importar este repositorio en Vercel, preset Astro, Node 24, build `pnpm build`, output `dist`. `vercel.json` incluye la configuración y cabeceras básicas. Astro estático no necesita `@astrojs/vercel`; añadirlo solo si se requiere renderizado de servidor. No se ha creado ni publicado ningún proyecto remoto.
 
 ## Pruebas
 
 ```sh
-npm test
-npx playwright install chromium
-npm run test:e2e
+pnpm test
+pnpm exec playwright install chromium
+pnpm test:e2e
 ```
 
 Las pruebas de navegador cubren desktop/móvil, rutas y metadatos, overflow, calculadora, persistencia, parámetros manipulados, formulario sin configuración, navegación por teclado y auditoría axe. Las capturas se guardan en `artifacts/` (no versionadas). No se envían mensajes reales durante las pruebas.

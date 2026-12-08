@@ -1,3 +1,4 @@
+import { link } from '../utils/paths';
 import { locations, business, whatsapp } from '../data/site';
 class LocationMap extends HTMLElement {
   connectedCallback() {
@@ -39,7 +40,7 @@ class LocationMap extends HTMLElement {
       const icon = (active: boolean, name: string) =>
         L.divIcon({
           className: 'vd-map-marker',
-          html: `<span class="marker-layout ${active ? 'active' : ''}"><span class="marker-shell"><img src="/logo.svg" alt="" /></span><span class="marker-name">${name}</span></span>`,
+          html: `<span class="marker-layout ${active ? 'active' : ''}"><span class="marker-shell"><img src="${link('/logo.svg')}" alt="" /></span><span class="marker-name">${name}</span></span>`,
           iconSize: [130, 62],
           iconAnchor: [65, 19],
           popupAnchor: [0, -20],
@@ -92,7 +93,7 @@ class LocationMap extends HTMLElement {
         const actions = document.createElement('div');
         actions.className = 'popup-actions';
         const pageLink = document.createElement('a');
-        pageLink.href = `/ubicaciones/${s.id}/`;
+        pageLink.href = link(`/ubicaciones/${s.id}/`);
         pageLink.textContent = 'Ver sede';
         const whatsappLink = document.createElement('a');
         whatsappLink.href = whatsapp(`Hola, quiero información sobre la sede ${s.name}.`);

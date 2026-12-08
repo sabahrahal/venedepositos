@@ -5,6 +5,7 @@ import Breadcrumb from '../components/ui/Breadcrumb.astro';
 import ContactForm from '../components/contact/ContactForm.astro';
 import Icon from '../components/ui/Icon.astro';
 import { business, whatsapp, locations } from '../data/site';
+import { link } from '../utils/paths';
 ---
 
 <BaseLayout
@@ -66,7 +67,7 @@ import { business, whatsapp, locations } from '../data/site';
       <div class="contact-sedes">
         <span class="eyebrow">O VEN A CONOCERNOS</span>
         {locations.map((s) => (
-          <a href={`/ubicaciones/${s.id}/`}>
+          <a href={link(`/ubicaciones/${s.id}/`)}>
             {s.name}
             <Icon name="arrow" size={16} />
           </a>

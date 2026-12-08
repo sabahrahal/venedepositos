@@ -3,6 +3,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 
 const root = path.resolve('dist');
+const base = (process.env.SITE_BASE || '/').replace(/\/+$/, '');
 const indexable = process.argv.includes('--indexable');
 const pages = [];
 async function walk(directory) {
@@ -38,7 +39,9 @@ for (const file of pages) {
     `${file}: indexing policy`,
   );
   for (const match of html.matchAll(/(?:href|src)="(\/[^"?#]*)/g)) {
-    const relative = decodeURIComponent(match[1]);
+    const url = decodeURIComponent(match[1]);
+    assert.ok(url.startsWith(`${base}/`), `Link outside base path: ${url} in ${file}`);
+    const relative = url.slice(base.length);
     const target = path.join(root, relative.endsWith('/') ? `${relative}index.html` : relative);
     assert.ok(
       (await stat(target).catch(() => null))?.isFile(),
@@ -76,8 +79,8 @@ if (indexable) {
 assert.ok((await stat(path.join(root, 'social-card-venedepositos.png'))).size > 0);
 const manifest = JSON.parse(await readFile(path.join(root, 'site.webmanifest'), 'utf8'));
 assert.equal(manifest.lang, 'es-VE');
-assert.equal(manifest.start_url, '/');
-assert.ok(manifest.icons.some((icon) => icon.src === '/logo.svg'));
+assert.equal(manifest.start_url, './');
+assert.ok(manifest.icons.some((icon) => icon.src === 'logo.svg'));
 console.log(
   `Verified ${pages.length} built pages, ${checked} local links/assets, SEO and ${indexable ? 'production' : 'mock/preview'} indexation policy.`,
 );

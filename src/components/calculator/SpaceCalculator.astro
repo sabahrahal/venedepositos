@@ -3,6 +3,7 @@ import { catalog, formatArea } from '../../data/calculator';
 import ObjectSymbols from '../illustrations/ObjectSymbols.astro';
 import Icon from '../ui/Icon.astro';
 import '../../styles/calculator.css';
+import { link } from '../../utils/paths';
 const categories = [...new Set(catalog.map((i) => i.category))];
 interface Props {
   embedded?: boolean;
@@ -15,7 +16,7 @@ const { embedded = false } = Astro.props;
   <noscript>
     <p class="panel calculator-noscript">
       La calculadora necesita JavaScript para actualizar tus objetos.{' '}
-      <a class="text-link" href="/contacto/">
+      <a class="text-link" href={link('/contacto/')}>
         Cuéntanos qué necesitas guardar
       </a>{' '}
       y te ayudaremos a estimarlo.
@@ -187,7 +188,7 @@ const { embedded = false } = Astro.props;
       <p class="capacity-label" data-capacity>
         La recomendación se ajusta al agregar objetos.
       </p>
-      <a class="button quote-button" data-quote href="/contacto/" aria-disabled="true">
+      <a class="button quote-button" data-quote href={link('/contacto/')} aria-disabled="true">
         <Icon name={embedded ? 'check' : 'file'} size={18} />
         {embedded ? 'Usar este cálculo' : 'Continuar cotización'}
       </a>

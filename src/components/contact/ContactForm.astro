@@ -1,6 +1,7 @@
 ---
 import '../../styles/components/contact-form.css';
 import Icon from '../ui/Icon.astro';
+import { link } from '../../utils/paths';
 ---
 
 <form id="contact-form" class="panel" novalidate>
@@ -94,7 +95,7 @@ import Icon from '../ui/Icon.astro';
     <input type="checkbox" name="consent" id="consent" required />
     <span>
       Acepto que me contacten para atender esta solicitud y he leído la{' '}
-      <a href="/privacidad/">información de privacidad</a>.
+      <a href={link('/privacidad/')}>información de privacidad</a>.
     </span>
   </label>
   <span class="field-error" id="consent-error"></span>
