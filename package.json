@@ -35,6 +35,7 @@
     "@types/leaflet": "^1.9.22",
     "prettier": "^3.9.6",
     "prettier-plugin-astro": "^1.0.0",
-    "tsx": "^4.23.13"
+    "tsx": "^4.23.13",
+    "vite": "^8.4.1"
   }
 }
